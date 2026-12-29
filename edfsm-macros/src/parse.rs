@@ -3,7 +3,8 @@ use std::mem;
 use quote::quote;
 use syn::{
     parse::{Parse, ParseStream},
-    parse2, token, Error, Ident, ImplItem, ImplItemMacro, ImplItemType, ItemImpl, Result, Type,
+    parse2, token, Error, Ident, ImplItem, ImplItemMacro, ImplItemType, ItemImpl, Result, Token,
+    Type,
 };
 
 pub struct Entry {
@@ -13,7 +14,7 @@ pub struct Entry {
 impl Parse for Entry {
     fn parse(input: ParseStream) -> Result<Self> {
         let state = input.parse()?;
-        input.parse::<token::Div>()?;
+        input.parse::<Token![/]>()?;
         let ident = input.parse::<Ident>()?;
         let ident_str = ident.to_string();
         if ident_str != "entry" {
@@ -126,8 +127,8 @@ impl Parse for EventStep {
         } else {
             None
         };
-        let on_change = if input.peek(token::Div) {
-            input.parse::<token::Div>()?;
+        let on_change = if input.peek(Token![/]) {
+            input.parse::<Token![/]>()?;
             let ident = input.parse::<Ident>()?;
             let ident_str = ident.to_string();
             if ident_str != "action" {
