@@ -12,8 +12,7 @@ use syn::{parse2, Error, ImplItem, Result};
 use crate::parse::Fsm;
 
 pub fn expand(fsm: &mut Fsm) -> Result<TokenStream> {
-    if let Some(trait_) = &fsm.item_impl.trait_ {
-        let trait_path = &trait_.1;
+    if let Some((trait_path, _)) = &fsm.item_impl.trait_ {
         if let Some(last_trait_segment) = trait_path.segments.last() {
             if last_trait_segment.ident != "Fsm" {
                 return Err(Error::new_spanned(
